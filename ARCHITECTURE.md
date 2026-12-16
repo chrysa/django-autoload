@@ -67,7 +67,7 @@ Integration points are the public API functions imported from
 Real commands (from `Makefile` / `pyproject.toml`):
 
 ```bash
-make install       # pip install -e ".[dev]" + pre-commit install
+make install       # uv sync --locked --extra test + pre-commit install
 make test          # pytest tests/ --tb=short
 make test-cov      # pytest with coverage (term + xml)
 make lint          # ruff check src tests
