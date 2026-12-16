@@ -40,7 +40,7 @@ examples/        # runnable demo project
 ## Setup
 
 ```bash
-make install      # pip install -e ".[dev]" + pre-commit install
+make install      # uv sync --locked --extra test + pre-commit install
 make lint         # ruff check src tests
 make typecheck    # mypy src/django_autoload
 make test         # run unit tests
