@@ -53,6 +53,16 @@ from django_autoload import autodiscover_urls
 urlpatterns = autodiscover_urls("api") + autodiscover_urls("admin")
 ```
 
+At settings-build time `settings.AUTOLOAD` is not yet readable, so pass the same
+mapping explicitly with `config=` (#181):
+
+```python
+# settings.py
+from django_autoload import discover_apps
+AUTOLOAD = {"ROOTS": ["apps"]}
+INSTALLED_APPS = [*DJANGO_APPS, *discover_apps(config=AUTOLOAD)]
+```
+
 When settings must be resolved lazily — e.g. an app injecting its own
 `settings.py` from inside `AppConfig.ready()` — use `apply_settings`, the
 runtime counterpart of `globals().update(...)`:
@@ -81,6 +91,10 @@ class WebsocketServerConfig(AppConfig):
 | `discover_app_settings(filename=...)` | merge per-app settings modules |
 | `apply_settings(values, *, target)` | inject a settings mapping onto a module at runtime |
 | `discover_components()` | import per-app components (auto-called on `ready()`) |
+
+Every function above accepts an optional keyword-only `config=` mapping that
+overrides `settings.AUTOLOAD` (precedence: `DEFAULTS` < `settings.AUTOLOAD` <
+`config`). Use it whenever the call happens before settings are configured.
 
 ## Optional extras
 
