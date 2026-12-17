@@ -8,7 +8,7 @@ default); their registries are merged into one combined ``DefaultRouter``.
 from __future__ import annotations
 
 import importlib
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from .conf import dotted_path
 from .conf import get_base_dir
@@ -20,7 +20,10 @@ if TYPE_CHECKING:
 
 
 def autodiscover_routers(
-    *, filename: str = "api/routers.py", attr: str = "router"
+    *,
+    filename: str = "api/routers.py",
+    attr: str = "router",
+    config: dict[str, Any] | None = None,
 ) -> DefaultRouter:
     """Return a ``DefaultRouter`` merging every discovered app router.
 
@@ -33,10 +36,10 @@ def autodiscover_routers(
     """
     from rest_framework.routers import DefaultRouter
 
-    base = get_base_dir()
+    base = get_base_dir(config)
     combined = DefaultRouter()
     seen: set[str] = set()
-    for root in get_roots():
+    for root in get_roots(config):
         if not root.exists():
             continue
         for module_file in sorted(root.glob(f"**/{filename}")):
