@@ -35,7 +35,7 @@ mandatory `apps/` directory) and pulls in no runtime dependency beyond Django.
   - `routers.py` / `tasks.py` / `jobs.py` — optional-extra integrations (DRF
     routers, Celery task autodiscovery, RQ/django-rq job imports).
 - `tests/` — pytest suite (`test_discovery.py`, `test_settings_components.py`,
-  `test_checks.py`, `test_extras.py`, `conftest.py`).
+  `test_checks.py`, `test_extras.py`, `test_explicit_config.py`, `conftest.py`).
 - `examples/demo/` — an illustrative Django project (not library code) with
   `apps/blog` and `apps/shop`, showing discovery in action.
 - Root: `pyproject.toml`, `Makefile`, `Dockerfile.test`, `README.md`,
