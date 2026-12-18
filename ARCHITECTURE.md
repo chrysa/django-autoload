@@ -11,7 +11,7 @@ mandatory `apps/` directory) and pulls in no runtime dependency beyond Django.
 
 ## Stack
 
-- Language: Python 3 (`django>=4.2`).
+- Language: Python >=3.13 (`django>=5.0,<7`).
 - Framework: Django (the sole required dependency).
 - Optional extras (imported lazily, only when their helper is called):
   `drf` (djangorestframework), `celery`, `rq`, `django-rq`.
