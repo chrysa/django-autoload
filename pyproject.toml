@@ -4,21 +4,28 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "django-autoload"
-version = "0.1.0"
+version = "0.1.0a1"
 description = "Convention-over-configuration auto-discovery for Django: apps, urls, settings and app components."
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.13"
 license = { text = "MIT" }
 authors = [{ name = "Anthony Gréau", email = "greau.anthony@gmail.com" }]
 keywords = ["django", "autodiscover", "autoload", "convention", "settings"]
 classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: Django :: 5.0",
+    "Framework :: Django :: 5.1",
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Framework :: Django",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
-dependencies = ["django>=4.2"]
+dependencies = ["django>=5.0,<7"]
 
 [project.optional-dependencies]
 drf = ["djangorestframework>=3.14"]
@@ -26,6 +33,10 @@ celery = ["celery>=5.3"]
 rq = ["rq>=1.10"]
 django-rq = ["django-rq>=2.5"]
 test = ["pytest", "pytest-cov>=5.0", "pytest-django", "djangorestframework>=3.14", "celery>=5.3", "rq>=1.10", "django-rq>=2.5"]
+
+[dependency-groups]
+# Dev tooling for `make lint` / `make typecheck` / `make install` (uv syncs it by default).
+dev = ["ruff", "mypy", "pre-commit"]
 
 [project.urls]
 Homepage = "https://github.com/chrysa/django-autoload"
@@ -78,12 +89,24 @@ select = [
     "RUF059",
     "RUF100",
     "PLR2004",
+    "T100",
+    "T203",
+    "E722",
+    "B006",
+    "LOG015",
+    "ASYNC210",
+    "ASYNC212",
+    "ASYNC220",
+    "ASYNC221",
+    "ASYNC222",
+    "ASYNC230",
+    "ASYNC251",
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"**/tests/**" = ["PLR2004"]
-"**/test_*.py" = ["PLR2004"]
-"**/conftest.py" = ["PLR2004"]
+"**/tests/**" = ["PLR2004", "T203"]
+"**/test_*.py" = ["PLR2004", "T203"]
+"**/conftest.py" = ["PLR2004", "T203"]
 
 [tool.bandit]
 exclude_dirs = ["tests", "build", "dist", "alembic", ".venv", ".claude"]

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import importlib
 from pathlib import Path
+from typing import Any
 
 from .conf import dotted_path
 from .conf import get_base_dir
@@ -22,18 +23,19 @@ def _import_module_dir(directory: Path, *, base: Path) -> None:
             importlib.import_module(dotted_path(module_file, base=base))
 
 
-def discover_components() -> list[str]:
+def discover_components(*, config: dict[str, Any] | None = None) -> list[str]:
     """Import all configured components for every discovered app.
 
     Returns the list of imported dotted paths (useful for logging/tests).
+    ``config`` overrides ``settings.AUTOLOAD`` (see :func:`get_config`).
     """
-    base = get_base_dir()
-    components = get_config()["COMPONENTS"]
+    base = get_base_dir(config)
+    components = get_config(config)["COMPONENTS"]
     imported: list[str] = []
     if not components:
         return imported
 
-    for marker_file in discover_app_markers():
+    for marker_file in discover_app_markers(config=config):
         app_dir = marker_file.parent
         for component in components:
             package_dir = app_dir / component

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from django.urls import URLPattern
 from django.urls import URLResolver
 from django.urls import include
@@ -13,7 +15,9 @@ from .conf import get_config
 from .conf import get_roots
 
 
-def autodiscover_urls(name: str, *, prefix: str = "") -> list[URLPattern | URLResolver]:
+def autodiscover_urls(
+    name: str, *, prefix: str = "", config: dict[str, Any] | None = None
+) -> list[URLPattern | URLResolver]:
     """Return ``include()`` patterns for every urls file matching ``name``.
 
     ``name`` keys into ``AUTOLOAD["URL_PATTERNS"]``; the value is a relative path
@@ -21,16 +25,18 @@ def autodiscover_urls(name: str, *, prefix: str = "") -> list[URLPattern | URLRe
     an empty list, so callers can compose freely::
 
         urlpatterns = autodiscover_urls("api") + autodiscover_urls("admin")
+
+    ``config`` overrides ``settings.AUTOLOAD`` (see :func:`get_config`).
     """
-    patterns_map = get_config()["URL_PATTERNS"]
+    patterns_map = get_config(config)["URL_PATTERNS"]
     suffix = patterns_map.get(name)
     if not suffix:
         return []
 
-    base = get_base_dir()
+    base = get_base_dir(config)
     result: list[URLPattern | URLResolver] = []
     seen: set[str] = set()
-    for root in get_roots():
+    for root in get_roots(config):
         if not root.exists():
             continue
         for urls_file in sorted(root.glob(f"**/{suffix}")):
