@@ -23,7 +23,7 @@ FACT: It makes no assumption about project layout — an `apps/` directory is no
 required; with no `AUTOLOAD` setting, discovery scans `settings.BASE_DIR`
 (evidence: `conf.py` `DEFAULTS`, `__init__.py` docstring).
 
-FACT: Runtime dependency is Django only (`dependencies = ["django>=4.2"]`,
+FACT: Runtime dependency is Django only (`dependencies = ["django>=5.0,<7"]`,
 `pyproject.toml`). Optional extras pull DRF / Celery / RQ / django-rq
 (evidence: module docstrings in `routers.py`, `tasks.py`, `jobs.py`).
 
@@ -68,7 +68,7 @@ FACT: Test coverage gate enforced at 85% (`--cov-fail-under=85`, `pyproject.toml
 `CLAUDE.md`).
 
 UNKNOWN: Adoption / download metrics — not present in the repo. Package version
-is `0.1.0` (`pyproject.toml`); PyPI publication status is UNKNOWN from the repo
+is `0.1.0a1` (`pyproject.toml`); PyPI publication status is UNKNOWN from the repo
 (a `release.yml` workflow exists but its target registry is not verified here).
 
 ## 8. Relationship to fastapi-autoload

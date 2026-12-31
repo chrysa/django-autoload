@@ -33,14 +33,17 @@ def _extract(dotted: str) -> dict[str, Any]:
     }
 
 
-def load_settings(*, dirs: list[str] | None = None) -> dict[str, Any]:
+def load_settings(
+    *, dirs: list[str] | None = None, config: dict[str, Any] | None = None
+) -> dict[str, Any]:
     """Merge UPPER_CASE settings from every module in the given directories.
 
     ``dirs`` defaults to ``AUTOLOAD["SETTINGS_DIRS"]`` (relative to BASE_DIR).
+    ``config`` overrides ``settings.AUTOLOAD`` (see :func:`get_config`).
     Modules are imported in sorted order, so later files override earlier ones.
     """
-    base = get_base_dir()
-    dirs = dirs if dirs is not None else get_config()["SETTINGS_DIRS"]
+    base = get_base_dir(config)
+    dirs = dirs if dirs is not None else get_config(config)["SETTINGS_DIRS"]
     merged: dict[str, Any] = {}
     for directory in dirs:
         dir_path = base / directory
@@ -52,12 +55,17 @@ def load_settings(*, dirs: list[str] | None = None) -> dict[str, Any]:
     return merged
 
 
-def discover_app_settings(*, filename: str = "settings.py") -> dict[str, Any]:
-    """Merge UPPER_CASE settings from a per-app settings module under the roots."""
-    base = get_base_dir()
+def discover_app_settings(
+    *, filename: str = "settings.py", config: dict[str, Any] | None = None
+) -> dict[str, Any]:
+    """Merge UPPER_CASE settings from a per-app settings module under the roots.
+
+    ``config`` overrides ``settings.AUTOLOAD`` (see :func:`get_config`).
+    """
+    base = get_base_dir(config)
     merged: dict[str, Any] = {}
     seen: set[str] = set()
-    for root in get_roots():
+    for root in get_roots(config):
         if not root.exists():
             continue
         for settings_file in sorted(root.glob(f"**/{filename}")):

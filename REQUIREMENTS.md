@@ -28,8 +28,8 @@
 
 | ID            | Requirement                                                        | Status      | Evidence |
 | ------------- | ------------------------------------------------------------------ | ----------- | -------- |
-| REQ-NFR-001   | No runtime dependency beyond Django (`>=4.2`)                       | IMPLEMENTED | `pyproject.toml` `dependencies` |
-| REQ-NFR-002   | Python `>=3.14`                                                    | IMPLEMENTED | `pyproject.toml` `requires-python` |
+| REQ-NFR-001   | No runtime dependency beyond Django (`>=5.0,<7`)                       | IMPLEMENTED | `pyproject.toml` `dependencies` |
+| REQ-NFR-002   | Python `>=3.13`                                                    | IMPLEMENTED | `pyproject.toml` `requires-python` |
 | REQ-NFR-003   | No mandatory project layout                                        | IMPLEMENTED | `conf.py` `DEFAULTS` (`ROOTS=[]`), `__init__.py` docstring |
 | REQ-NFR-004   | Full type annotations on public API; `mypy --strict`; `py.typed`   | STATED      | `CLAUDE.md` (claim); `py.typed` presence UNKNOWN from this pass |
 | REQ-NFR-005   | Coverage gate ≥ 85%                                                | IMPLEMENTED | `pyproject.toml` `--cov-fail-under=85` |

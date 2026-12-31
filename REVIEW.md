@@ -23,7 +23,7 @@ DECISIONS.md, TESTING.md, SECURITY.md, GLOSSARY.md, REVIEW.md.
   "useful for logging/tests" but emit no telemetry). Nothing verifiable to
   document. Recorded as intentionally skipped.
 - **ROADMAP.md** — no roadmap, milestones or open-issue backlog is present in the
-  repo (`CHANGELOG.md` is an empty git-cliff placeholder; version `0.1.0`).
+  repo (`CHANGELOG.md` is an empty git-cliff placeholder; version `0.1.0a1`).
   Skipped to avoid fabrication.
 
 ## Contradictions found (not fixed — owner action)
@@ -35,9 +35,6 @@ DECISIONS.md, TESTING.md, SECURITY.md, GLOSSARY.md, REVIEW.md.
    `src/django_autoload/py.typed` was NOT found in this pass. Either it is
    missing (PEP 561 typing marker would not ship) or excluded from the tree.
    (REQ-NFR-004.) Owner should verify.
-3. **Classifiers vs Python floor.** `requires-python = ">=3.14"` but PyPI
-   classifiers list only generic `Programming Language :: Python :: 3` (no
-   minor-version classifier). Cosmetic; not blocking.
 
 ## fastapi-autoload relationship
 
@@ -52,8 +49,7 @@ DECISIONS ADR-009. The public API shapes (`discover_*`, `autodiscover_*`,
 - Exact `DEFAULTS` literals for `APP_MARKER`, `COMPONENTS`, `URL_PATTERNS`,
   `SETTINGS_DIRS` are in `conf.py`; roles documented, exact default values not
   all transcribed here (kept as FACT-by-reference).
-- PyPI publication status of `0.1.0` — UNKNOWN.
-- Tested Django/Python version matrix beyond the declared floors — UNKNOWN.
+- PyPI publication status of `0.1.0a1` — UNKNOWN.
 - Whether `py.typed` ships — UNKNOWN (see contradiction #2).
 
 ## Existing docs preserved

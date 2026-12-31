@@ -5,8 +5,8 @@
 
 ## Language / runtime
 
-- [HARD] Python `>=3.14` (`pyproject.toml requires-python`).
-- [HARD] Django `>=4.2` runtime dependency; no other runtime deps
+- [HARD] Python `>=3.13` (`pyproject.toml requires-python`).
+- [HARD] Django `>=5.0,<7` runtime dependency; no other runtime deps
   (`pyproject.toml dependencies`).
 - [SOFT] Public API fully typed; `mypy --strict` clean; `py.typed` present
   (`CLAUDE.md`). Enforcement location: pre-commit / release CI.
@@ -46,5 +46,4 @@
 
 ## Unknowns
 
-- [UNKNOWN] Minimum supported Django ceiling / tested Django matrix beyond `>=4.2`.
-- [UNKNOWN] Whether the package is published to PyPI at version `0.1.0`.
+- [UNKNOWN] Whether the package is published to PyPI at version `0.1.0a1`.

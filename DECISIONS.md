@@ -16,7 +16,7 @@
 ## ADR-002 — No runtime dependency beyond Django
 
 - Status: FACT.
-- Decision: `dependencies = ["django>=4.2"]`; DRF/Celery/RQ are optional extras
+- Decision: `dependencies = ["django>=5.0,<7"]`; DRF/Celery/RQ are optional extras
   imported lazily inside their helper functions.
 - Evidence: `pyproject.toml`, `routers.py`/`tasks.py`/`jobs.py` (local imports,
   `TYPE_CHECKING` guards).

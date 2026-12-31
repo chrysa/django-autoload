@@ -16,9 +16,10 @@ pytest + pytest-django. Config in `pyproject.toml` `[tool.pytest.ini_options]`:
 | `tests/test_discovery.py`    | app discovery (`discover_apps`, markers)|
 | `tests/test_settings_components.py` | settings merge + component loading |
 | `tests/test_checks.py`       | Django system check behaviour           |
+| `tests/test_explicit_config.py` | explicit `AUTOLOAD` configuration  |
 | `tests/test_extras.py`       | optional DRF/Celery/RQ integrations     |
 
-FACT: 19 `def test_*` functions across the suite (grep count).
+FACT: 24 `def test_*` functions across the suite (grep count).
 
 ## Commands (FACT — `Makefile`, `CLAUDE.md`)
 
@@ -26,17 +27,17 @@ All checks run via `make` or `pre-commit` only — never invoke `ruff` / `pytest
 / `mypy` directly on the host (per `CLAUDE.md`).
 
 ```bash
-make install      # pip install -e ".[dev]" + pre-commit install
+make install      # uv sync --locked --extra test + pre-commit install
 make lint         # ruff check src tests
 make typecheck    # mypy src/django_autoload
 make test         # run unit tests
 make test-cov     # tests + coverage (term + xml)
-make test-docker  # build Dockerfile.test and run the suite in a container
+make docker-test  # build Dockerfile.test and run the suite in a container
 make build        # build wheel
 make clean        # remove caches/build artifacts
 ```
 
-INFERENCE: `make test-docker` (name per `Makefile`) builds `Dockerfile.test`,
+INFERENCE: `make docker-test` (name per `Makefile`) builds `Dockerfile.test`,
 runs the container without `--rm`, then `docker cp` extracts `coverage.xml`
 before removing the container (evidence: `Makefile` recipe comments).
 
@@ -47,7 +48,7 @@ SonarCloud can map sources (`pyproject.toml` comment).
 
 ## Test dependencies (FACT — `pyproject.toml` `test` extra)
 
-`pytest`, `pytest-cov>=5.0`, `pytest-django`, `djangorestframework>=3.14`,
+`pytest`, `pytest-cov>=5.0`, `pytest-django`, `djangorestframework>=3.13`,
 `celery>=5.3`, `rq>=1.10`, `django-rq>=2.5` — the last four back
 `tests/test_extras.py`.
 
